@@ -4,6 +4,10 @@
 >
 > **单文件交付 · 零安装 · 零初始化数据 · 审核流驱动 · 全链路单据联动 · 云端账套同步**
 
+**目录**
+
+[在线演示](#一在线演示) · [项目定位](#二项目定位) · [功能模块总览](#三功能模块总览) · [核心业务闭环](#四核心业务闭环) · [关键设计](#五关键设计) · [云服务与数据同步](#六云服务与数据同步) · [快速上手](#七快速上手11-步走通全流程) · [技术实现](#八技术实现) · [部署方式](#九部署方式) · [数据说明与边界](#十数据说明与边界) · [文件结构](#十一文件结构) · [可扩展方向](#十二可扩展方向)
+
 ---
 
 ## 一、在线演示
@@ -558,14 +562,33 @@ DOC.po = {
 ## 十一、文件结构
 
 ```
-ERP/
-├── index.html          # 全部内容：HTML + CSS + JavaScript + 内联云 SDK（单文件）
-├── README.md           # 本文档
-└── build/              # 模块源码（ar_core / ar_pages / ar_help / cost / wo_core / wo_pages）与回归脚本
-                        # 不参与运行，改完重新执行 inject.py 即可注入 index.html
+manufacturing-erp/
+├── index.html                      # 全部内容：HTML + CSS + JavaScript + 内联云 SDK
+│                                   # 单文件，双击即可运行；933 KB，零外链
+├── README.md                       # 系统说明书（本文件，12 章）
+├── output/
+│   └── AP-300 ERP全流程操作手册.md  # 教学手册（12 章）
+│                                   # BOM → 采购 → 两层生产 → 盘点核算 → 收付款 → 委外
+├── build/                          # 开发期辅助目录，不参与运行
+│   ├── ar_core.js / ar_pages.js / ar_help.js     # 应收应付模块源码
+│   ├── cost.js                                   # 生产成本核算模块源码
+│   ├── wo_core.js / wo_pages.js                  # 委外管理模块源码
+│   ├── pinyin_data.js / gen_pinyin.js            # 汉字拼音表（用户账号自动编码用）
+│   ├── inject.py / inject_arp2.py / mrp_patch.js # 模块源码注入 index.html 的脚本
+│   └── test.js / e2e.js / t-*.js / shot-*.js     # Playwright 自动化回归与截图脚本
+├── package.json                    # 仅用于运行 build/ 下的测试脚本（playwright-core）
+└── .gitignore                      # 忽略 node_modules、本地账套记忆、历史版本备份
+```
+
+**关于 `index.html` 与 `build/` 的关系：** 系统运行只需要 `index.html` 一个文件。`build/` 里的大模块（应收应付、成本核算、委外）在开发时是分开写的，改完执行 `inject.py` 把源码合并进 `index.html` 的指定区段；这样既能分模块维护，又保持交付物是单文件。若要本地跑回归测试：
+
+```bash
+npm install          # 安装 playwright-core
+node build/test.js   # 遍历 226 个菜单页与 62 类单据弹窗，检查空页与报错
 ```
 
 云端只有一个数据库对象：
+
 
 | 对象 | 说明 |
 | --- | --- |
