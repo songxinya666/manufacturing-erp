@@ -1,0 +1,28 @@
+# ---------- 依赖 ----------
+node_modules/
+package-lock.json.bak
+
+# ---------- 本地工具与编辑器数据 ----------
+.workbuddy/
+.wbapp_*.genie
+.vscode/
+.idea/
+
+# ---------- 历史版本备份（体积大，仅本地留存） ----------
+build/index.bak.*.html
+build/index.before-*.html
+*.bak
+*.bak.*
+
+# ---------- 构建中间产物 ----------
+build/ar_all.js
+
+# ---------- 临时文件 ----------
+.tmp-*
+*.tmp
+*.log
+
+# ---------- 操作系统 ----------
+Thumbs.db
+Desktop.ini
+.DS_Store
